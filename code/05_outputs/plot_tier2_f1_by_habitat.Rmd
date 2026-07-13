@@ -1,0 +1,44 @@
+---
+title: "plot_tier2_f1_by_habitat"
+author: "Robin Newton"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r}
+library(ggplot2)
+```
+
+Read the contents of the following .csv file into a dataframe **f1_table**
+
+```{r}
+f1_table <- read.csv()
+```
+
+yintercept = 0.80: NISAR Table D-3 threshold
+
+```{r}
+p <- ggplot(f1_table, aes(x = inundation_class, y = f1_score)) +
+  geom_col() +
+  geom_hline(yintercept = 0.80, linetype = "dashed") +
+  facet_wrap(~ habitat) +
+  labs(y = "F1 score", x = NULL,
+       title = "Tier 2 inundation classification F1 by habitat")
+```
+
+
+```{r}
+ggsave("outputs/figures/tier2_f1_by_habitat.png", p, width = 8, height = 6, dpi = 300)
+```
+
+
+
+
+
+
