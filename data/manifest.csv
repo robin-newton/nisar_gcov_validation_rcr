@@ -1,0 +1,5 @@
+granule_ur,short_name,acquisition_date,size_mb,tide_stage,tier,pinned,notes
+# One row per GCOV granule you use. download.py appends rows automatically.
+# tide_stage: fill from your NOAA Beaufort overlay (e.g. near_low / near_high)
+# tier: exploratory | validation | published
+# pinned: TRUE for granules behind a finished/published result (do not re-fetch a newer CRID)
